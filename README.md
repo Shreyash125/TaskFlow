@@ -1,0 +1,2 @@
+
+Jenkins automatic trigger test
