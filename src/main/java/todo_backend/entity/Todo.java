@@ -1,6 +1,8 @@
 package todo_backend.entity;
-import jakarta.validation.constraints.NotBlank;
+
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "todos")
@@ -9,15 +11,24 @@ public class Todo {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @NotBlank(message = "Task title cannot be empty")
 
+    @NotBlank(message = "Title cannot be empty")
+    @Size(max = 100, message = "Title cannot exceed 100 characters")
+    @Column(nullable = false, length = 100)
     private String title;
 
+    @Size(max = 500, message = "Description cannot exceed 500 characters")
     private String description;
 
-    private boolean completed;
+    private boolean completed = false;
 
     public Todo() {
+    }
+
+    public Todo(String title, String description, boolean completed) {
+        this.title = title;
+        this.description = description;
+        this.completed = completed;
     }
 
     public Long getId() {
@@ -50,4 +61,5 @@ public class Todo {
 
     public void setCompleted(boolean completed) {
         this.completed = completed;
-    }}
+    }
+}
