@@ -4,7 +4,8 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                echo 'Downloading TaskFlow source code from GitHub'
+                bat 'git rev-parse --short HEAD'
+                echo 'Source code checkout completed'
             }
         }
 
